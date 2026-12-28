@@ -5,6 +5,7 @@ import router from "./routes/index";
 import globalErrorHandler from "./middlewares/globalErrorHandler";
 import { NoticeRoutes } from "./modules/notices/notice.routes";
 import { CoursesRoutes } from "./modules/courses/courses.route";
+import { TeachersRoutes } from "./modules/teachers/teachers.route";
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.get("/", (req, res) => {
 app.use("/api/v1", router);
 app.use("/api/v1/notices", NoticeRoutes);
 app.use("/api/v1/courses", CoursesRoutes);
+app.use("/api/v1/teachers", TeachersRoutes);
 
 // Global error handler
 app.use(globalErrorHandler);
